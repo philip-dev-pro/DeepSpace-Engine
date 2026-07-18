@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeepSpace Engine</title>
+    <!-- Koppling till stilmallen -->
+    <link rel="stylesheet" href="2.css">
+</head>
+<body>
+
+    <!-- Startsida med uppdragsbeskrivning -->
+    <div id="start-screen">
+        <div class="briefing-box">
+            <h1>MISSION BRIEFING</h1>
+            <p>Välkommen, Astronaut. Din uppgift är att kartlägga universums dolda hörn.</p>
+            <p><b>Navigationsnotering:</b> Varje gång du återvänder till en galax (utanför Vintergatan) hamnar du i ett nytt system.</p>
+            <p><b>Varning:</b> Sökandet efter <b>Earth 2.0 (Klass M)</b> är svårt. Dessa världar är oerhört sällsynta.</p>
+            <!-- Knappen kör funktionen startMission i script.js -->
+            <button onclick="startMission()">PÅBÖRJA EXPEDITION</button>
+        </div>
+    </div>
+
+    <!-- Loggboks-fönstret (Arkivet) -->
+    <div id="logbook-screen" class="hidden-overlay">
+        <div class="logbook-box">
+            <h2>ASTRONAUT-ARKIV</h2>
+            <!-- Sökfilter för att hitta specifika användares loggar -->
+            <div class="log-filter">
+                <input type="text" id="log-search-name" placeholder="Ditt astronaut-namn...">
+                <button onclick="renderLogs()">HÄMTA FYND</button>
+            </div>
+            <!-- Här hamnar alla logg-kort som skapas i JavaScript -->
+            <div id="log-container">
+                <p>Ange ditt namn ovan för att hämta sparade data.</p>
+            </div>
+            <button onclick="closeLogbook()" class="close-log-btn">TILLBAKA</button>
+        </div>
+    </div>
+
+    <!-- Canvas-lager för stjärnhimlen -->
+    <div id="starfield"></div>
+    
+    <div id="main-wrapper">
+        <!-- Sidebar för information och kontroller -->
+        <aside id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">🚀 DeepSpace Engine</div>
+                <div id="mission-timer">TID: 00:00</div>
+                <button class="nav-btn" onclick="toggleUniverse()">UTFORSKA UNIVERSUM ↑</button>
+                <button class="nav-btn secondary" onclick="openLogbook()">ÖPPNA ARKIVET 📖</button>
+            </div>
+            
+            <!-- Listan över upptäckta planeter i nuvarande system -->
+            <div id="system-explorer">
+                <h3 id="system-name-label">SYSTEM-INVENTERING</h3>
+                <ul id="planet-list"></ul>
+            </div>
+
+            <!-- Inforutan som visas när man klickat på en planet -->
+            <div id="fact-card" class="hidden">
+                <hr>
+                <h1 id="p-name">Planetnamn</h1>
+                <p id="p-type">Klassificering</p>
+                <div class="planet-preview-container">
+                    <!-- Den visuella bollen som representerar planeten -->
+                    <div id="planet-big-preview" class="planet-ball"></div>
+                </div>
+                <div class="info-content">
+                    <h3>SCANNADE MÄTVÄRDEN</h3>
+                    <div id="stats-grid">
+                        <span>Yt-temp: <b id="stat-temp">?</b></span>
+                        <span>Gravitation: <b id="stat-grav">?</b></span>
+                    </div>
+                    <p id="p-desc"></p>
+                </div>
+                
+                <!-- Formulär för att skicka in data till localStorage -->
+                <div class="form-section">
+                    <h3>LOGGA FYND</h3>
+                    <form id="discoveryForm">
+                        <input type="text" id="username" placeholder="Ditt Namn" required>
+                        <textarea id="note" placeholder="Egna noteringar..." required></textarea>
+                        <button type="submit">SPARA I ARKIVET</button>
+                    </form>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Rymden där solsystemet och galaxerna ritas ut -->
+        <main id="viewport">
+            <div id="solar-view" class="space-view">
+                <h2 id="location-label" class="location-title">Vintergatan</h2>
+                <div class="system-hub"><div class="sun"></div></div>
+            </div>
+            <div id="universe-view" class="space-view hidden">
+                <h2 class="location-title">Djupa Universum</h2>
+                <div id="galaxy-map"></div>
+            </div>
+        </main>
+    </div>
+    <!-- JavaScript-filen laddas in sist -->
+    <script src="script.js"></script>
+</body>
+</html>
